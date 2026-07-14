@@ -1,0 +1,675 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & RESET (Asosiy sozlamalar)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #478B3F;
+    /* Minecraft yashil rangi */
+    --primary-dark: #35682F;
+    /* To'q yashil */
+    --accent-color: #55FFFF;
+    /* Olmos moviy rangi */
+    --dark-bg: #1a1a1a;
+    /* To'q fon */
+    --light-bg: #2d2d2d;
+    /* Ochroq to'q fon */
+    --earth-brown: #866043;
+    /* Tuproq jigarrangi */
+    --text-white: #ffffff;
+    --text-gray: #aaaaaa;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Sarlavhalar uchun umumiy dizayn */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.8rem;
+    color: var(--text-white);
+    text-shadow: 3px 3px 0px var(--earth-brown);
+}
+
+.title-line {
+    width: 80px;
+    height: 6px;
+    background-color: var(--primary-color);
+    margin: 15px auto 0;
+    border: 2px solid #000;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION
+   ========================================================================== */
+.main-header {
+    background-color: rgba(20, 20, 20, 0.95);
+    border-bottom: 4px solid var(--primary-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.logo-pixel {
+    color: var(--accent-color);
+    margin-right: 5px;
+}
+
+.nav-menu ul {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary-sm {
+    background-color: var(--primary-color);
+    padding: 8px 16px;
+    font-weight: bold;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0px #000;
+}
+
+.btn-primary-sm:hover {
+    background-color: var(--primary-dark);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px #000;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    /* Internetdan olingan chiroyli Minecraft manzarali rasm */
+    background: url('https://images.unsplash.com/photo-1607988795691-3d0147b43231?q=80&w=1920') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2.2rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+    text-shadow: 4px 4px 0px var(--earth-brown);
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin-bottom: 40px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-main {
+    background-color: var(--primary-color);
+    padding: 15px 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.btn-main:hover {
+    background-color: var(--primary-dark);
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px #000;
+}
+
+.btn-secondary {
+    background-color: var(--earth-brown);
+    padding: 15px 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 3px solid #000;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.btn-secondary:hover {
+    background-color: #694a32;
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px #000;
+}
+
+/* ==========================================================================
+   4. ABOUT SECTION
+   ========================================================================== */
+.about-section {
+    padding: 100px 0;
+    background-color: var(--light-bg);
+}
+
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-info h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.about-info p {
+    color: var(--text-gray);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: var(--dark-bg);
+    padding: 25px;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.feature-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   5. GAME MODES SECTION
+   ========================================================================== */
+.modes-section {
+    padding: 100px 0;
+}
+
+.modes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.mode-card {
+    background-color: var(--light-bg);
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0px #000;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 8px 0px var(--primary-color);
+}
+
+.mode-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Har xil rejimlar uchun fon rasmlari */
+.img-survival {
+    background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600');
+}
+
+.img-creative {
+    background-image: url('https://images.unsplash.com/photo-1605901309584-818e25960a8f?q=80&w=600');
+}
+
+.img-adventure {
+    background-image: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600');
+}
+
+.mode-body {
+    padding: 25px;
+}
+
+.mode-body h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+.mode-body p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   6. GALLERY SECTION (Bloklar)
+   ========================================================================== */
+.gallery-section {
+    padding: 100px 0;
+    background-color: var(--light-bg);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.gallery-item {
+    background-color: var(--dark-bg);
+    border: 3px solid #000;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.block-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background-color: var(--light-bg);
+    border: 2px solid var(--earth-brown);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+}
+
+/* Shartli ravishda pixel belgilari (Geymerlarbop ramzlar) */
+.pixel-grass::before {
+    content: "🟩";
+}
+
+.pixel-diamond::before {
+    content: "💎";
+}
+
+.pixel-obsidian::before {
+    content: "🔮";
+}
+
+.pixel-creeper::before {
+    content: "👾";
+}
+
+.pixel-enderman::before {
+    content: "👁️";
+}
+
+.pixel-tnt::before {
+    content: "🧨";
+}
+
+.gallery-item h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--text-white);
+}
+
+.gallery-item p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   7. STATS SECTION
+   ========================================================================== */
+.stats-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-top: 4px solid #000;
+    border-bottom: 4px solid #000;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.stat-box {
+    text-align: center;
+    color: #fff;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0 #000;
+}
+
+.stat-label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   8. JOIN SECTION (Forma)
+   ========================================================================== */
+.join-section {
+    padding: 100px 0;
+}
+
+.join-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    background-color: var(--light-bg);
+    border: 4px solid #000;
+    padding: 50px;
+    box-shadow: 10px 10px 0px var(--primary-color);
+}
+
+.join-info h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.join-info p {
+    color: var(--text-gray);
+    margin-bottom: 25px;
+}
+
+.join-benefits li {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+/* Forma elementlari dizayni */
+.join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    background-color: var(--dark-bg);
+    border: 2px solid var(--earth-brown);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--accent-color);
+}
+
+.checkbox-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-submit {
+    background-color: var(--accent-color);
+    color: #000;
+    padding: 14px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #000;
+    transition: all 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #00cccc;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #000;
+}
+
+/* ==========================================================================
+   9. FOOTER SECTION
+   ========================================================================== */
+.main-footer {
+    background-color: #111;
+    border-top: 4px solid var(--earth-brown);
+    padding: 60px 0 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo h3 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+.footer-logo p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    max-width: 300px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: var(--light-bg);
+    border: 2px solid #000;
+    text-align: center;
+    line-height: 36px;
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+}
+
+.social-icon:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 25px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE DESIGN (Moslashuvchanlik)
+   ========================================================================== */
+@media (max-width: 992px) {
+
+    .about-wrapper,
+    .join-box {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+        /* Mobil qurilmalarda menyuni yashirish */
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-main,
+    .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
